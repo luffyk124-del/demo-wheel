@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>╪╣╪ش┘╪ر ╪د┘╪«╪╡┘à ظ¤ ┘┘à┘ê╪░╪ش ╪ز╪ش╪▒┘è╪ذ┘è</title>
+<title>عجلة الخصم — نموذج تجريبي</title>
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:#fff7ed;color:#1f2937;text-align:center;padding:24px 16px 40px}
 h1{margin:8px 0 4px;font-size:34px}.sub{color:#6b7280;margin:0 0 22px}
@@ -19,20 +19,20 @@ button:disabled{opacity:.55;cursor:default}
 </style>
 </head>
 <body>
-<h1>≡ا ╪ش╪▒┘ّ╪ذ ╪ص╪╕┘â</h1>
-<p class="sub">╪»┘ê┘ّ╪▒ ╪د┘╪╣╪ش┘╪ر ┘ê╪د╪▒╪ذ╪ص ╪«╪╡┘à╪د┘ï ╪╣┘┘ë ╪╖┘╪ذ┘â</p>
+<h1>🎁 جرّب حظك</h1>
+<p class="sub">دوّر العجلة واربح خصماً على طلبك</p>
 <div class="wrap"><div class="pointer"></div><canvas id="wheel" width="840" height="840"></canvas></div>
-<button id="spin">╪»┘ê┘ّ╪▒ ╪د┘╪╣╪ش┘╪ر</button>
-<div class="result" id="result"><b id="win"></b><div class="code" id="code"></div><button class="copy" id="copy">┘╪│╪« ╪د┘┘â┘ê╪»</button></div>
-<p class="note">┘┘à┘ê╪░╪ش ╪ز╪ش╪▒┘è╪ذ┘è ظ¤ ╪د┘╪ث┘â┘ê╪د╪» ╪║┘è╪▒ ╪ص┘é┘è┘é┘è╪ر ┬╖ ╪╡┘à┘ّ┘à┘ç ┘à╪ص┘à╪» ╪د┘┘è╪╣┘é┘ê╪ذ┘è</p>
+<button id="spin">دوّر العجلة</button>
+<div class="result" id="result"><b id="win"></b><div class="code" id="code"></div><button class="copy" id="copy">نسخ الكود</button></div>
+<p class="note">نموذج تجريبي — الأكواد غير حقيقية · صمّمه محمد اليعقوبي</p>
 <script>
 const prizes=[
- {label:'╪«╪╡┘à 5%',code:'SAVE5',weight:30,color:'#c2410c'},
- {label:'╪«╪╡┘à 10%',code:'SAVE10',weight:25,color:'#0f766e'},
- {label:'╪ص╪╕ ╪ث┘ê┘╪▒',code:'',weight:20,color:'#57534e'},
- {label:'╪«╪╡┘à 15%',code:'SAVE15',weight:12,color:'#7c3aed'},
- {label:'╪┤╪ص┘ ┘à╪ش╪د┘┘è',code:'FREESHIP',weight:8,color:'#be123c'},
- {label:'╪«╪╡┘à 20%',code:'SAVE20',weight:5,color:'#1d4ed8'}
+ {label:'خصم 5%',code:'SAVE5',weight:30,color:'#c2410c'},
+ {label:'خصم 10%',code:'SAVE10',weight:25,color:'#0f766e'},
+ {label:'حظ أوفر',code:'',weight:20,color:'#57534e'},
+ {label:'خصم 15%',code:'SAVE15',weight:12,color:'#7c3aed'},
+ {label:'شحن مجاني',code:'FREESHIP',weight:8,color:'#be123c'},
+ {label:'خصم 20%',code:'SAVE20',weight:5,color:'#1d4ed8'}
 ];
 const cv=document.getElementById('wheel'),ctx=cv.getContext('2d'),C=420,R=400,seg=2*Math.PI/prizes.length;
 let angle=0,spinning=false;
@@ -68,17 +68,17 @@ document.getElementById('spin').onclick=()=>{
   angle=start+(end-start)*e;draw();
   if(k<1)requestAnimationFrame(frame);
   else{
-   spinning=false;btn.disabled=false;btn.textContent='╪»┘ê┘ّ╪▒ ┘à╪▒╪ر ╪س╪د┘┘è╪ر';
+   spinning=false;btn.disabled=false;btn.textContent='دوّر مرة ثانية';
    const p=prizes[idx];
-   document.getElementById('win').textContent=p.code?('┘à╪ذ╪▒┘ê┘â! ╪▒╪ذ╪ص╪ز '+p.label):'╪ص╪╕ ╪ث┘ê┘╪▒ ╪د┘┘à╪▒╪ر ╪د┘╪ش╪د┘è╪ر';
-   document.getElementById('code').textContent=p.code||'ظ¤';
+   document.getElementById('win').textContent=p.code?('مبروك! ربحت '+p.label):'حظ أوفر المرة الجاية';
+   document.getElementById('code').textContent=p.code||'—';
    document.getElementById('result').style.display='block';
   }
  })(t0);
 };
 document.getElementById('copy').onclick=async()=>{
  const c=document.getElementById('code').textContent;
- if(c&&c!=='ظ¤'){try{await navigator.clipboard.writeText(c);document.getElementById('copy').textContent='╪ز┘à ╪د┘┘╪│╪« ظ£ô'}catch(e){}}
+ if(c&&c!=='—'){try{await navigator.clipboard.writeText(c);document.getElementById('copy').textContent='تم النسخ ✓'}catch(e){}}
 };
 </script>
 </body>
